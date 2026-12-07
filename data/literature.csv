@@ -1,0 +1,16 @@
+site_id,sample_id,sampling_date,mp_particles_m3,net_volume_m3,matrix,source,source_url,origin
+G02,H1,2020-02-13,1.84,126.567,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G02,H2,2020-02-13,0.88,75.371,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G02,H3,2020-02-13,0.68,112.346,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G02,H4,2020-02-13,1.77,115.19,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G02,H5,2020-02-13,1.31,109.502,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G04,K1,2020-02-10,1.56,59.728,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G04,K2,2020-02-10,2.66,83.904,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G04,K3,2020-02-10,1.81,63.995,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G04,K4,2020-02-10,2.67,55.462,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G04,K5,2020-02-10,2.11,72.527,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G06,V1,2020-02,2.82,83.904,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G06,V2,2020-02,2.6,52.618,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G06,V3,2020-02,2.33,41.241,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G06,V4,2020-02,2.56,56.884,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement
+G06,V5,2020-02,1.76,86.748,surface water,Toxics Link 2021 Table 2,https://toxicslink.org/wp-content/uploads/2022/08/Quantitative%20analysis%20of%20Microplastics%20along%20River%20Ganga.pdf,published measurement

@@ -1,0 +1,10 @@
+test_ale (__main__.V3.test_ale) ... ok
+test_beeswarm (__main__.V3.test_beeswarm) ... ok
+test_heatmaps (__main__.V3.test_heatmaps) ... ok
+test_interpretation (__main__.V3.test_interpretation) ... ok
+test_metrics (__main__.V3.test_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.926s
+
+OK

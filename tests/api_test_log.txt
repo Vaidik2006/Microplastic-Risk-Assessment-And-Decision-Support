@@ -1,0 +1,10 @@
+test_all_get (__main__.Smoke.test_all_get) ... ok
+test_all_site_years (__main__.Smoke.test_all_site_years) ... ok
+test_inference_shap (__main__.Smoke.test_inference_shap) ... ok
+test_report (__main__.Smoke.test_report) ... ok
+test_validation (__main__.Smoke.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.568s
+
+OK

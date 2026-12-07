@@ -1,0 +1,12 @@
+PASS live template: overview (17118 chars)
+PASS live template: explorer (3168 chars)
+PASS live template: analytics (432850 chars)
+PASS live template: scenario (5055 chars)
+PASS live template: explain (206697 chars)
+PASS live template: performance (94451 chars)
+PASS live template: reports (5344 chars)
+PASS live template: sources (11310 chars)
+PASS alternate location/year render
+PASS live HTTP server, HTML, JS, CSS
+PASS live HTTP inference
+PASS live HTTP PDF export
