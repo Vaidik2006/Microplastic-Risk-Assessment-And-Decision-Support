@@ -44,6 +44,9 @@ def overview(year:int):
  for (sid,loc),g in x.groupby(['site_id','location']):
   w=g.days_in_period; out.append({'site_id':sid,'location':loc,'concentration':float(np.average(g[TARGET],weights=w)),'discharge':float(np.average(g.discharge_m3_s,weights=w)),'rainfall':float(g.rainfall_mm.sum()),'flux':float(np.average(g.mp_flux_particles_s,weights=w)),'records':len(g)})
  return out
+from feature_contract import contract
+@app.get('/api/feature-contract')
+def feature_contract(): return contract()
 @app.get('/api/metrics')
 def get_metrics(): return metrics
 @app.get('/api/evaluation')

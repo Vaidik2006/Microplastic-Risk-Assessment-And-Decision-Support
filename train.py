@@ -8,11 +8,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
 from catboost import CatBoostRegressor
 P=Path(__file__).parent
-BASE=['latitude_approx','longitude_approx','rainfall_mm','air_temperature_c','humidity_pct','wind_speed_m_s','solar_radiation_daily_mean','discharge_m3_s','flow_velocity_m_s','population_density_km2','untreated_sewage_mld','industrial_discharge_mld','urban_land_pct','agricultural_land_pct','forest_land_pct','ndvi','month_sin','month_cos']
-WQ=['water_temperature_c','ph','do_mg_l','bod_mg_l','turbidity_ntu','conductivity_us_cm','tds_mg_l']
-FEATURES=BASE+WQ; TARGET='mp_concentration_particles_m3'
+from feature_contract import BASE,WQ,FEATURES,TARGET,validate_features
 def load(path=None):
- d=pd.read_csv(path or P/'data/scenario.csv'); dt=pd.to_datetime(d.week_start); d['year']=dt.dt.year; d['month_sin']=np.sin(2*np.pi*dt.dt.month/12); d['month_cos']=np.cos(2*np.pi*dt.dt.month/12); return d
+ d=pd.read_csv(path or P/'data/scenario.csv'); dt=pd.to_datetime(d.week_start); d['year']=dt.dt.year; d['month_sin']=np.sin(2*np.pi*dt.dt.month/12); d['month_cos']=np.cos(2*np.pi*dt.dt.month/12); validate_features(d); return d
 
 def seasons(dt):
  m=pd.to_datetime(dt).dt.month; return np.select([m.isin([12,1,2]),m.isin([3,4,5]),m.isin([6,7,8,9])],['Winter','Pre-monsoon','Monsoon'],default='Post-monsoon')
