@@ -63,7 +63,7 @@ def row_for(site,week):
 # Tree SHAP is evaluated on the fitted tree model; fallback permutation SHAP for non-tree models.
 try:
  if metrics['selected']=='CatBoost':explainer=shap.TreeExplainer(model,feature_perturbation='tree_path_dependent')
- else:explainer=shap.TreeExplainer(model,data=b['background'],feature_perturbation='interventional') if metrics['selected'] in ['Random Forest','Gradient Boosting','XGBoost','LightGBM'] else shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
+ else:explainer=shap.TreeExplainer(model,data=b['background'],feature_perturbation='interventional') if metrics['selected'] in ['Random Forest'] else shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
 except Exception:
  explainer=shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
 def explain(X):

@@ -25,5 +25,5 @@ class V3(unittest.TestCase):
  def test_beeswarm(self):
   a=self.c.get('/api/explain/global').json();self.assertEqual(len(a['features']),len(a['beeswarm'])); self.assertTrue(all(len(v['points'])==a['sample_count'] for v in a['beeswarm']))
  def test_metrics(self):
-  a=self.c.get('/api/metrics').json();self.assertEqual(len(a['metrics']),8);self.assertEqual(len(a['seed_sensitivity']),3);self.assertEqual(len(a['groups']['location']),8);self.assertEqual(len(a['groups']['season']),4);self.assertEqual(sum(x['n'] for x in a['groups']['location']),a['counts']['test']);self.assertGreater(a['uncertainty']['calibration_n'],0)
+  a=self.c.get('/api/metrics').json();self.assertEqual(set(a['metrics']), {'Mean baseline', 'Ridge', 'Random Forest', 'CatBoost'});self.assertEqual(len(a['seed_sensitivity']),3);self.assertEqual(len(a['groups']['location']),8);self.assertEqual(len(a['groups']['season']),4);self.assertEqual(sum(x['n'] for x in a['groups']['location']),a['counts']['test']);self.assertGreater(a['uncertainty']['calibration_n'],0)
 if __name__=='__main__':unittest.main(verbosity=2)
