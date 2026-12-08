@@ -1,4 +1,4 @@
-# GangaLens AI — V3.0 integrated research prototype
+# Jaldarpan — V3.0 integrated research prototype
 
 A local, end-to-end FastAPI application for exploring Ganga microplastic **simulation** across eight study locations, 2016–2025. It includes the actual hybrid dataset generated in this project, model training, eight-candidate comparison (including baseline and stacking), a fitted model, genuine SHAP, historical analytics, scenario inference, provenance and PDF/CSV exports. The frontend is a dependency-free HTML/CSS/JavaScript dashboard; it does not need Node, Google Earth Engine, map tokens or internet after installing Python dependencies. The coordinate-based map is a schematic, not a GIS river geometry or basemap.
 
