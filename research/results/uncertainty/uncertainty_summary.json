@@ -1,0 +1,36 @@
+{
+  "scope": "Descriptive audit of frozen simulator model and existing intervals; not selection, recalibration, or independent field validation. Temporal dependence and small subgroups limit interpretation; individual feature ranges do not establish joint support.",
+  "model": "CatBoost",
+  "nominal_coverage": 0.9,
+  "half_width": 0.9874555997870664,
+  "overall": [
+    {
+      "period": "calibration",
+      "group": "overall",
+      "value": "all",
+      "n": 416,
+      "coverage": 0.9038461538461539,
+      "mean_width": 1.924092497091344,
+      "median_width": 1.9749111995741329,
+      "below_interval": 6,
+      "above_interval": 34,
+      "rmse": 0.6308511037371974,
+      "nominal_coverage": 0.9,
+      "coverage_gap": 0.0038461538461538325
+    },
+    {
+      "period": "test",
+      "group": "overall",
+      "value": "all",
+      "n": 832,
+      "coverage": 0.9098557692307693,
+      "mean_width": 1.9256882962709532,
+      "median_width": 1.9749111995741329,
+      "below_interval": 23,
+      "above_interval": 52,
+      "rmse": 0.5935250019522509,
+      "nominal_coverage": 0.9,
+      "coverage_gap": 0.009855769230769251
+    }
+  ]
+}
