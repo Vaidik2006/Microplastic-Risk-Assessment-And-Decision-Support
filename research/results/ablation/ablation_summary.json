@@ -1,0 +1,2247 @@
+{
+  "scope": "Development-only retrospective simulator fidelity at known sites. Each model and feature subset is independently tuned on identical expanding folds. Precomputed inputs and targets retain generator dependencies; ablation measures conditional predictive contribution, not causal effects or field accuracy.",
+  "evaluation_year": 2022,
+  "inner_years": [
+    2019,
+    2020,
+    2021
+  ],
+  "trials": 3,
+  "delta_definition": "Variant RMSE minus full RMSE for same model; positive means removal worsened error",
+  "results": [
+    {
+      "model": "Ridge",
+      "variant": "full",
+      "n_features": 25,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5984418154883812,
+      "mae": 0.4486042210075713,
+      "rmse": 0.6051960592302473,
+      "r2": 0.7945022632736584,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": 0.0,
+      "delta_rmse_pct": 0.0
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_geography",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6270717939596349,
+      "mae": 0.45563678326660484,
+      "rmse": 0.6143368396511836,
+      "r2": 0.7882477768043719,
+      "params": "{\"alpha\": 0.31489116479568624}",
+      "delta_rmse": 0.009140780420936245,
+      "delta_rmse_pct": 1.5103833347101534
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_weather",
+      "n_features": 20,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6242843516884397,
+      "mae": 0.45370445766138146,
+      "rmse": 0.6001413810600549,
+      "r2": 0.7979206171229808,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": -0.00505467817019245,
+      "delta_rmse_pct": -0.8352133317955717
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_hydrology",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6438494626859258,
+      "mae": 0.49386265456200545,
+      "rmse": 0.644736061806502,
+      "r2": 0.7667730222736592,
+      "params": "{\"alpha\": 0.31489116479568624}",
+      "delta_rmse": 0.039540002576254674,
+      "delta_rmse_pct": 6.533420364062821
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_human_pressure",
+      "n_features": 22,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5973316532000488,
+      "mae": 0.44962507189962087,
+      "rmse": 0.607241605490873,
+      "r2": 0.7931107620734512,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": 0.002045546260625697,
+      "delta_rmse_pct": 0.33799728690028813
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_land_vegetation",
+      "n_features": 21,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6237249344766441,
+      "mae": 0.47887192406573753,
+      "rmse": 0.6408889879602307,
+      "r2": 0.7695480013250905,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": 0.03569292872998342,
+      "delta_rmse_pct": 5.897746389059685
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_calendar",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6987529827006065,
+      "mae": 0.5283959736396769,
+      "rmse": 0.7229085980781068,
+      "r2": 0.7067880673315445,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": 0.11771253884785948,
+      "delta_rmse_pct": 19.45031482815318
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_water_quality",
+      "n_features": 18,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5990460598837618,
+      "mae": 0.44495868005721034,
+      "rmse": 0.5986628451499798,
+      "r2": 0.7989150947164649,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": -0.006533214080267524,
+      "delta_rmse_pct": -1.079520261347564
+    },
+    {
+      "model": "Ridge",
+      "variant": "weather_hydrology_context",
+      "n_features": 11,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6240641438268794,
+      "mae": 0.4662457575257028,
+      "rmse": 0.6295770029600631,
+      "r2": 0.7776113738539954,
+      "params": "{\"alpha\": 8.471801418819979}",
+      "delta_rmse": 0.024380943729815807,
+      "delta_rmse_pct": 4.028602526068343
+    },
+    {
+      "model": "Random Forest",
+      "variant": "full",
+      "n_features": 25,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5505666466028184,
+      "mae": 0.36778037237553324,
+      "rmse": 0.5444868223782087,
+      "r2": 0.8336627155292382,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": 0.0,
+      "delta_rmse_pct": 0.0
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_geography",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5496291187176844,
+      "mae": 0.36320263977598627,
+      "rmse": 0.5399360348812127,
+      "r2": 0.8364315696769554,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": -0.0045507874969960005,
+      "delta_rmse_pct": -0.8357938723143158
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_weather",
+      "n_features": 20,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5622754961095664,
+      "mae": 0.3855494481800696,
+      "rmse": 0.5547624308187443,
+      "r2": 0.8273252065702454,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": 0.010275608440535655,
+      "delta_rmse_pct": 1.8872097575573765
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_hydrology",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5564364567178219,
+      "mae": 0.3679641108625814,
+      "rmse": 0.5446846321286645,
+      "r2": 0.8335418343171866,
+      "params": "{\"n\": 60, \"depth\": 11, \"leaf\": 9}",
+      "delta_rmse": 0.00019780975045580185,
+      "delta_rmse_pct": 0.036329575359015806
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_human_pressure",
+      "n_features": 22,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5514699346511267,
+      "mae": 0.36265798143090955,
+      "rmse": 0.5382914032762287,
+      "r2": 0.8374265027585472,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": -0.00619541910197996,
+      "delta_rmse_pct": -1.1378455542633004
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_land_vegetation",
+      "n_features": 21,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5501089845095236,
+      "mae": 0.3692958960478107,
+      "rmse": 0.5469805785886587,
+      "r2": 0.8321355728172086,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": 0.0024937562104500044,
+      "delta_rmse_pct": 0.4580012055310687
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_calendar",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6603834771516186,
+      "mae": 0.42632960445811935,
+      "rmse": 0.6022167906246244,
+      "r2": 0.7965205381492675,
+      "params": "{\"n\": 60, \"depth\": 11, \"leaf\": 9}",
+      "delta_rmse": 0.05772996824641574,
+      "delta_rmse_pct": 10.602638277683724
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_water_quality",
+      "n_features": 18,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5550912650496996,
+      "mae": 0.36274771315516163,
+      "rmse": 0.5473391703269221,
+      "r2": 0.8319154021915329,
+      "params": "{\"n\": 90, \"depth\": 12, \"leaf\": 10}",
+      "delta_rmse": 0.002852347948713474,
+      "delta_rmse_pct": 0.5238598679496032
+    },
+    {
+      "model": "Random Forest",
+      "variant": "weather_hydrology_context",
+      "n_features": 11,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5539850427549292,
+      "mae": 0.37389152110421503,
+      "rmse": 0.5490413796817885,
+      "r2": 0.8308682997899923,
+      "params": "{\"n\": 90, \"depth\": 5, \"leaf\": 4}",
+      "delta_rmse": 0.004554557303579787,
+      "delta_rmse_pct": 0.8364862318772747
+    },
+    {
+      "model": "CatBoost",
+      "variant": "full",
+      "n_features": 25,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5590153008920266,
+      "mae": 0.3641458446675484,
+      "rmse": 0.5316839788697427,
+      "r2": 0.8413931250578823,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.0,
+      "delta_rmse_pct": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_geography",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.55911846574693,
+      "mae": 0.3715059643415967,
+      "rmse": 0.537222103688633,
+      "r2": 0.8380717559012569,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.0055381248188902665,
+      "delta_rmse_pct": 1.0416196535888196
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_weather",
+      "n_features": 20,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.556211337654589,
+      "mae": 0.3695793246044215,
+      "rmse": 0.5328745793381547,
+      "r2": 0.8406819926595991,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.0011906004684120175,
+      "delta_rmse_pct": 0.22393010053509677
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_hydrology",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5689398468586186,
+      "mae": 0.3769353875507046,
+      "rmse": 0.5398512587143393,
+      "r2": 0.8364829298938423,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.008167279844596531,
+      "delta_rmse_pct": 1.5361154688088567
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_human_pressure",
+      "n_features": 22,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5552543945551205,
+      "mae": 0.3667805654876429,
+      "rmse": 0.5345125693431055,
+      "r2": 0.8397010399363184,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.002828590473362813,
+      "delta_rmse_pct": 0.5320059632746221
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_land_vegetation",
+      "n_features": 21,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5518753757541198,
+      "mae": 0.3660598346206182,
+      "rmse": 0.5342634542281859,
+      "r2": 0.8398504230961479,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.0025794753584431618,
+      "delta_rmse_pct": 0.48515198143202043
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_calendar",
+      "n_features": 23,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.6859455457375194,
+      "mae": 0.44918469330466226,
+      "rmse": 0.6166042952399662,
+      "r2": 0.786681779771947,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": 0.08492031637022346,
+      "delta_rmse_pct": 15.971953217538665
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_water_quality",
+      "n_features": 18,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5512597527267796,
+      "mae": 0.3579099177766048,
+      "rmse": 0.5283061269930012,
+      "r2": 0.843402020220535,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": -0.0033778518767415555,
+      "delta_rmse_pct": -0.635311954278219
+    },
+    {
+      "model": "CatBoost",
+      "variant": "weather_hydrology_context",
+      "n_features": 11,
+      "n_train": 2512,
+      "n_eval": 416,
+      "rolling_rmse": 0.5470739587613592,
+      "mae": 0.3543140252413239,
+      "rmse": 0.5275658112121808,
+      "r2": 0.8438405944561416,
+      "params": "{\"n\": 90, \"depth\": 5, \"lr\": 0.08276096024435112}",
+      "delta_rmse": -0.0041181676575619,
+      "delta_rmse_pct": -0.7745517678219922
+    }
+  ],
+  "tuning": [
+    {
+      "model": "Ridge",
+      "variant": "full",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.5998709240896477,
+          "fold_rmse": [
+            0.6055115425449348,
+            0.6292910240497837,
+            0.5648102056742249
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6079986660708473,
+          "fold_rmse": [
+            0.6142356927843561,
+            0.6490003065471248,
+            0.560759998881061
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.5984418154883812,
+          "fold_rmse": [
+            0.6020869843834724,
+            0.6316182935254249,
+            0.5616201685562461
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_geography",
+      "features": [
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6270717939596349,
+          "fold_rmse": [
+            0.6364801058224759,
+            0.6688343213458184,
+            0.5759009547106101
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6463012691216549,
+          "fold_rmse": [
+            0.6576665055877015,
+            0.6884582750201892,
+            0.5927790267570737
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6333091103014009,
+          "fold_rmse": [
+            0.6420943019655322,
+            0.675949714628564,
+            0.5818833143101062
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_weather",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6245213818488492,
+          "fold_rmse": [
+            0.6272864832656851,
+            0.652847476842838,
+            0.5934301854380246
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6324369687501125,
+          "fold_rmse": [
+            0.6378809790430144,
+            0.6678976769775481,
+            0.5915322502297752
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6242843516884397,
+          "fold_rmse": [
+            0.6269006162047204,
+            0.6543253663510025,
+            0.5916270725095961
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_hydrology",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6438494626859258,
+          "fold_rmse": [
+            0.6377901381327794,
+            0.6814929131615465,
+            0.6122653367634515
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6555162390133457,
+          "fold_rmse": [
+            0.6555728432067501,
+            0.6974442184394734,
+            0.6135316553938134
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6445024275197192,
+          "fold_rmse": [
+            0.6388847012546963,
+            0.6830953394556811,
+            0.6115272418487803
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_human_pressure",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.5976695578176494,
+          "fold_rmse": [
+            0.597179295772397,
+            0.6301132914906735,
+            0.5657160861898778
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6075288878301034,
+          "fold_rmse": [
+            0.6114038176317158,
+            0.6503992438532721,
+            0.5607836020053223
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.5973316532000488,
+          "fold_rmse": [
+            0.597378782131304,
+            0.6326021526104717,
+            0.5620140248583705
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_land_vegetation",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6243367091968447,
+          "fold_rmse": [
+            0.6284015295414637,
+            0.6598512803442411,
+            0.5847573177048292
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6292483597758775,
+          "fold_rmse": [
+            0.6264191268514374,
+            0.6714170761537099,
+            0.5899088763224848
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6237249344766441,
+          "fold_rmse": [
+            0.6254225456294606,
+            0.660812632420161,
+            0.5849396253803105
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_calendar",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.7019225897889934,
+          "fold_rmse": [
+            0.7161576129492399,
+            0.7753891765888998,
+            0.6142209798288403
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.7072722486756199,
+          "fold_rmse": [
+            0.7140178352017338,
+            0.791589949649414,
+            0.616208961175712
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6987529827006065,
+          "fold_rmse": [
+            0.7061788541835581,
+            0.7768792979451511,
+            0.6132007959731103
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "without_water_quality",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6007321322776081,
+          "fold_rmse": [
+            0.6064566718515174,
+            0.6257486341215188,
+            0.5699910908597882
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6046764127269474,
+          "fold_rmse": [
+            0.6088414247507833,
+            0.6371182568449647,
+            0.5680695565850944
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.5990460598837618,
+          "fold_rmse": [
+            0.6018320333910386,
+            0.6275734945487256,
+            0.567732651711521
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Ridge",
+      "variant": "weather_hydrology_context",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "alpha": 0.31489116479568624
+          },
+          "mean_rmse": 0.6241130905353697,
+          "fold_rmse": [
+            0.6245867876484252,
+            0.6586002681361142,
+            0.5891522158215694
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "alpha": 63.512210106407046
+          },
+          "mean_rmse": 0.6299396547831078,
+          "fold_rmse": [
+            0.6322975124463139,
+            0.6624558055464522,
+            0.5950656463565571
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "alpha": 8.471801418819979
+          },
+          "mean_rmse": 0.6240641438268794,
+          "fold_rmse": [
+            0.6242511312264435,
+            0.6583544892338602,
+            0.5895868110203341
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "full",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5505666466028184,
+          "fold_rmse": [
+            0.5583216660279974,
+            0.5876990919352154,
+            0.5056791818452426
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.5569982144874009,
+          "fold_rmse": [
+            0.5654811044867293,
+            0.5946902007534918,
+            0.5108233382219819
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5526694790977076,
+          "fold_rmse": [
+            0.5595384191573067,
+            0.5935770974815038,
+            0.5048929206543121
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_geography",
+      "features": [
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5496291187176844,
+          "fold_rmse": [
+            0.55887637047648,
+            0.5856856816377844,
+            0.5043253040387884
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.555569536034953,
+          "fold_rmse": [
+            0.5665741349571232,
+            0.5933406255076488,
+            0.5067938476400867
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5513945184395413,
+          "fold_rmse": [
+            0.5601068591386817,
+            0.5913204290876753,
+            0.5027562670922671
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_weather",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5622754961095664,
+          "fold_rmse": [
+            0.574789335621626,
+            0.5968427448863226,
+            0.5151944078207508
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.5674089320397042,
+          "fold_rmse": [
+            0.5778031729136057,
+            0.5996808005921602,
+            0.5247428226133468
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5644291534267765,
+          "fold_rmse": [
+            0.574512060126185,
+            0.6021872683610613,
+            0.5165881317930829
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_hydrology",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5569529632497173,
+          "fold_rmse": [
+            0.5631189258447472,
+            0.591192463018874,
+            0.5165475008855308
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.5665084492772615,
+          "fold_rmse": [
+            0.5708496605863146,
+            0.6029771999369585,
+            0.5256984873085114
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5564364567178219,
+          "fold_rmse": [
+            0.566291601998171,
+            0.5888336701623014,
+            0.5141840979929935
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_human_pressure",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5514699346511267,
+          "fold_rmse": [
+            0.5595990276975032,
+            0.5897770769389667,
+            0.5050336993169101
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.5566782580557456,
+          "fold_rmse": [
+            0.566153918538007,
+            0.5938090106370845,
+            0.5100718449921453
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5542151356220798,
+          "fold_rmse": [
+            0.5622518245867761,
+            0.5966956860552438,
+            0.5036978962242195
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_land_vegetation",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5501089845095236,
+          "fold_rmse": [
+            0.5575829239481201,
+            0.5878294566713025,
+            0.5049145729091485
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.556541714251519,
+          "fold_rmse": [
+            0.5658316452538793,
+            0.5933117157022422,
+            0.5104817817984354
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5514781999263496,
+          "fold_rmse": [
+            0.559778968977821,
+            0.5922832435829627,
+            0.5023723872182652
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_calendar",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.6620832004991198,
+          "fold_rmse": [
+            0.663084161063649,
+            0.7388103795088405,
+            0.5843550609248701
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.7029496763680422,
+          "fold_rmse": [
+            0.6944274491258849,
+            0.7636864080704223,
+            0.6507351719078194
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.6603834771516186,
+          "fold_rmse": [
+            0.6607607535530698,
+            0.7392213623179208,
+            0.5811683155838651
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "without_water_quality",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5550912650496996,
+          "fold_rmse": [
+            0.5652181640911726,
+            0.5880712963597376,
+            0.5119843346981888
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.555164848522178,
+          "fold_rmse": [
+            0.5649449348698962,
+            0.592091655437496,
+            0.5084579552591421
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5563821156975748,
+          "fold_rmse": [
+            0.56701867142094,
+            0.5919435912982267,
+            0.5101840843735578
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "variant": "weather_hydrology_context",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 12,
+            "leaf": 10
+          },
+          "mean_rmse": 0.5571885872584598,
+          "fold_rmse": [
+            0.5700415562835411,
+            0.5869577369325613,
+            0.5145664685592769
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "leaf": 4
+          },
+          "mean_rmse": 0.5539850427549292,
+          "fold_rmse": [
+            0.5667823605636773,
+            0.5880832610677456,
+            0.5070895066333646
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 11,
+            "leaf": 9
+          },
+          "mean_rmse": 0.5578894743642285,
+          "fold_rmse": [
+            0.5709258013456254,
+            0.5874585575761962,
+            0.5152840641708639
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "full",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5590153008920266,
+          "fold_rmse": [
+            0.5611542767822016,
+            0.5886864624607104,
+            0.5272051634331679
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6207628064306198,
+          "fold_rmse": [
+            0.6266718579045167,
+            0.6462569066206467,
+            0.5893596547666959
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.562119962596164,
+          "fold_rmse": [
+            0.5677703279391765,
+            0.5889589590898838,
+            0.5296306007594318
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_geography",
+      "features": [
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.55911846574693,
+          "fold_rmse": [
+            0.5656908739021833,
+            0.5897290162282521,
+            0.5219355071103546
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.636182703285523,
+          "fold_rmse": [
+            0.6463858432200738,
+            0.6606359618629436,
+            0.6015263047735515
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5638503820692602,
+          "fold_rmse": [
+            0.5695866939609757,
+            0.5928452901276493,
+            0.5291191621191557
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_weather",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.556211337654589,
+          "fold_rmse": [
+            0.5674646825778842,
+            0.5775013507353652,
+            0.5236679796505176
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6156279932484637,
+          "fold_rmse": [
+            0.6145588135748732,
+            0.6414449217164198,
+            0.5908802444540981
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5580258840758713,
+          "fold_rmse": [
+            0.5652332192134514,
+            0.582931576549076,
+            0.5259128564650863
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_hydrology",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5689398468586186,
+          "fold_rmse": [
+            0.5763168240378711,
+            0.6008329638731869,
+            0.5296697526647981
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6279300960156114,
+          "fold_rmse": [
+            0.6350316167211806,
+            0.651016090241966,
+            0.5977425810836878
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5742204799163332,
+          "fold_rmse": [
+            0.5830713137511334,
+            0.6057285567941432,
+            0.5338615692037226
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_human_pressure",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5552543945551205,
+          "fold_rmse": [
+            0.5556076495020716,
+            0.5885271964725879,
+            0.521628337690702
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6237131244503483,
+          "fold_rmse": [
+            0.6316520131654324,
+            0.6456654128663785,
+            0.5938219473192344
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5641025441214267,
+          "fold_rmse": [
+            0.5775009140036229,
+            0.587837407270609,
+            0.5269693110900483
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_land_vegetation",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "month_sin",
+        "month_cos",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5518753757541198,
+          "fold_rmse": [
+            0.5587324048652779,
+            0.5830341573720472,
+            0.5138595650250344
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6160302993768509,
+          "fold_rmse": [
+            0.6276715484439853,
+            0.6408175619439765,
+            0.579601787742591
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5579672087942499,
+          "fold_rmse": [
+            0.562131204220819,
+            0.5901076073017079,
+            0.5216628148602229
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_calendar",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "water_temperature_c",
+        "ph",
+        "do_mg_l",
+        "bod_mg_l",
+        "turbidity_ntu",
+        "conductivity_us_cm",
+        "tds_mg_l"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.6859455457375194,
+          "fold_rmse": [
+            0.6879564353437744,
+            0.7581233246923504,
+            0.6117568771764337
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.7943298923886067,
+          "fold_rmse": [
+            0.8103089345599067,
+            0.8490483408693087,
+            0.7236324017366047
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.7058367118971214,
+          "fold_rmse": [
+            0.7047342703555554,
+            0.77858623626393,
+            0.6341896290718786
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "without_water_quality",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "population_density_km2",
+        "untreated_sewage_mld",
+        "industrial_discharge_mld",
+        "urban_land_pct",
+        "agricultural_land_pct",
+        "forest_land_pct",
+        "ndvi",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5512597527267796,
+          "fold_rmse": [
+            0.5570781673942501,
+            0.5875612755047652,
+            0.5091398152813235
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6239546865981763,
+          "fold_rmse": [
+            0.6339614761057446,
+            0.6429787217158756,
+            0.5949238619729088
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5555620056088756,
+          "fold_rmse": [
+            0.5596016702686626,
+            0.5871734739431445,
+            0.5199108726148197
+          ]
+        }
+      ]
+    },
+    {
+      "model": "CatBoost",
+      "variant": "weather_hydrology_context",
+      "features": [
+        "latitude_approx",
+        "longitude_approx",
+        "rainfall_mm",
+        "air_temperature_c",
+        "humidity_pct",
+        "wind_speed_m_s",
+        "solar_radiation_daily_mean",
+        "discharge_m3_s",
+        "flow_velocity_m_s",
+        "month_sin",
+        "month_cos"
+      ],
+      "trials": [
+        {
+          "number": 0,
+          "params": {
+            "n": 90,
+            "depth": 5,
+            "lr": 0.08276096024435112
+          },
+          "mean_rmse": 0.5470739587613592,
+          "fold_rmse": [
+            0.5573371185342394,
+            0.5815742130680892,
+            0.5023105446817492
+          ]
+        },
+        {
+          "number": 1,
+          "params": {
+            "n": 90,
+            "depth": 2,
+            "lr": 0.03724254183445761
+          },
+          "mean_rmse": 0.6166888738561132,
+          "fold_rmse": [
+            0.6236440818848196,
+            0.6402745610223641,
+            0.5861479786611558
+          ]
+        },
+        {
+          "number": 2,
+          "params": {
+            "n": 60,
+            "depth": 5,
+            "lr": 0.06902851863975029
+          },
+          "mean_rmse": 0.5520380272076763,
+          "fold_rmse": [
+            0.5573216582776989,
+            0.580923105768731,
+            0.5178693175765987
+          ]
+        }
+      ]
+    }
+  ]
+}
