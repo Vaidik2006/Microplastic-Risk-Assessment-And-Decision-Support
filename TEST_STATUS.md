@@ -3,7 +3,7 @@
 Tested on Linux, Python 3.13.5 with the included pinned requirements. Model artifacts generated from the shipped seed-42 dataset. No fabricated analytical scores.
 
 ## Passed (executed)
-- `python train.py`: eight candidates including mean baseline, six tunable regressors and temporal stacking; 3 Optuna trials per tunable model, 3 expanding folds; 2022 selection, 2023 calibration, 2024–2025 test. See training_log.txt and metrics.json.
+- `python train.py`: four candidates including mean baseline and three tunable regressors; 3 Optuna trials per tunable model, 3 expanding folds; 2022 selection, 2023 calibration, 2024–2025 test. See training_log.txt and metrics.json.
 - `python tests/smoke.py`: five unittest groups including all 80 location/year combinations, dataset/flux consistency, original endpoint contract, all eight site scenarios, zero-change inference, SHAP additivity, error handling, PDF.
 - `python tests/v3.py`: five unittest groups including Pearson/Spearman matrix symmetry/range, all ALE feature endpoints and centering, grouped SHAP reconciliation, explanation/interval outputs, beeswarm records, and evaluation counts.
 - `node --check static/app.js`: JavaScript syntax.

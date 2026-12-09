@@ -44,6 +44,9 @@ def overview(year:int):
  for (sid,loc),g in x.groupby(['site_id','location']):
   w=g.days_in_period; out.append({'site_id':sid,'location':loc,'concentration':float(np.average(g[TARGET],weights=w)),'discharge':float(np.average(g.discharge_m3_s,weights=w)),'rainfall':float(g.rainfall_mm.sum()),'flux':float(np.average(g.mp_flux_particles_s,weights=w)),'records':len(g)})
  return out
+from feature_contract import contract
+@app.get('/api/feature-contract')
+def feature_contract(): return contract()
 @app.get('/api/metrics')
 def get_metrics(): return metrics
 @app.get('/api/evaluation')
@@ -63,7 +66,7 @@ def row_for(site,week):
 # Tree SHAP is evaluated on the fitted tree model; fallback permutation SHAP for non-tree models.
 try:
  if metrics['selected']=='CatBoost':explainer=shap.TreeExplainer(model,feature_perturbation='tree_path_dependent')
- else:explainer=shap.TreeExplainer(model,data=b['background'],feature_perturbation='interventional') if metrics['selected'] in ['Random Forest','Gradient Boosting','XGBoost','LightGBM'] else shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
+ else:explainer=shap.TreeExplainer(model,data=b['background'],feature_perturbation='interventional') if metrics['selected'] in ['Random Forest'] else shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
 except Exception:
  explainer=shap.Explainer(model.predict,b['background'],algorithm='permutation',seed=42)
 def explain(X):

@@ -1,0 +1,54 @@
+{
+  "scope": "Development-only 2022 spatial-temporal holdout of the existing coupled simulator. Held-out sites excluded from model fitting, tuning and imputation statistics. Precomputed targets and hydrology retain upstream coupling, published site anchors and original generator dependencies. Not independent spatial or field validation.",
+  "evaluation_year": 2022,
+  "inner_years": [
+    2019,
+    2020,
+    2021
+  ],
+  "trials": 3,
+  "sites": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08"
+  ],
+  "models": {
+    "CatBoost": {
+      "pooled": {
+        "mae": 0.48870650292430745,
+        "rmse": 0.6579228896449661,
+        "r2": 0.7571350444063898
+      },
+      "mean_site_rmse": 0.6470552809644415
+    },
+    "Mean baseline": {
+      "pooled": {
+        "mae": 1.1691295513797058,
+        "rmse": 1.3862975587890995,
+        "r2": -0.07827063280711588
+      },
+      "mean_site_rmse": 1.3626266973372618
+    },
+    "Random Forest": {
+      "pooled": {
+        "mae": 0.47898982668247003,
+        "rmse": 0.6438660920100214,
+        "r2": 0.7674020037973224
+      },
+      "mean_site_rmse": 0.6319019710113924
+    },
+    "Ridge": {
+      "pooled": {
+        "mae": 0.4832867707981433,
+        "rmse": 0.6401260948373856,
+        "r2": 0.7700963197043293
+      },
+      "mean_site_rmse": 0.6220771470310484
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "2022 development only; simulated targets; training through 2021. LOSO unseen sites fall back to training-site seasonal means, then global mean. No production artifacts changed.",
+  "pooled": [
+    {
+      "protocol": "loso",
+      "model": "Mean baseline",
+      "n": 416,
+      "mae": 1.1691295513797058,
+      "rmse": 1.3862975587890995,
+      "r2": -0.07827063280711588
+    },
+    {
+      "protocol": "loso",
+      "model": "Season baseline",
+      "n": 416,
+      "mae": 0.8133116947698865,
+      "rmse": 1.074128393920143,
+      "r2": 0.35266773469277934
+    },
+    {
+      "protocol": "loso",
+      "model": "Site-season baseline",
+      "n": 416,
+      "mae": 0.8133116947698865,
+      "rmse": 1.074128393920143,
+      "r2": 0.35266773469277934
+    },
+    {
+      "protocol": "temporal",
+      "model": "Mean baseline",
+      "n": 416,
+      "mae": 1.127511387929975,
+      "rmse": 1.3351384703205396,
+      "r2": -0.00015538979907314676
+    },
+    {
+      "protocol": "temporal",
+      "model": "Season baseline",
+      "n": 416,
+      "mae": 0.7506902124907749,
+      "rmse": 0.9912576947058911,
+      "r2": 0.4486999861483584
+    },
+    {
+      "protocol": "temporal",
+      "model": "Site-season baseline",
+      "n": 416,
+      "mae": 0.47113719155751205,
+      "rmse": 0.6512085136478408,
+      "r2": 0.7620668251277691
+    }
+  ]
+}

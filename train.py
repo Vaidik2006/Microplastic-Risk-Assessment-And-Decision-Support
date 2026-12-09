@@ -1,22 +1,16 @@
 from pathlib import Path
 import os,json,hashlib,joblib,numpy as np,pandas as pd,optuna
-from sklearn.base import clone
 from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import RandomForestRegressor,GradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
-from xgboost import XGBRegressor
-from lightgbm import LGBMRegressor
 from catboost import CatBoostRegressor
-from stack_model import TemporalStack
 P=Path(__file__).parent
-BASE=['latitude_approx','longitude_approx','rainfall_mm','air_temperature_c','humidity_pct','wind_speed_m_s','solar_radiation_daily_mean','discharge_m3_s','flow_velocity_m_s','population_density_km2','untreated_sewage_mld','industrial_discharge_mld','urban_land_pct','agricultural_land_pct','forest_land_pct','ndvi','month_sin','month_cos']
-WQ=['water_temperature_c','ph','do_mg_l','bod_mg_l','turbidity_ntu','conductivity_us_cm','tds_mg_l']
-FEATURES=BASE+WQ; TARGET='mp_concentration_particles_m3'
+from feature_contract import BASE,WQ,FEATURES,TARGET,validate_features
 def load(path=None):
- d=pd.read_csv(path or P/'data/scenario.csv'); dt=pd.to_datetime(d.week_start); d['year']=dt.dt.year; d['month_sin']=np.sin(2*np.pi*dt.dt.month/12); d['month_cos']=np.cos(2*np.pi*dt.dt.month/12); return d
+ d=pd.read_csv(path or P/'data/scenario.csv'); dt=pd.to_datetime(d.week_start); d['year']=dt.dt.year; d['month_sin']=np.sin(2*np.pi*dt.dt.month/12); d['month_cos']=np.cos(2*np.pi*dt.dt.month/12); validate_features(d); return d
 
 def seasons(dt):
  m=pd.to_datetime(dt).dt.month; return np.select([m.isin([12,1,2]),m.isin([3,4,5]),m.isin([6,7,8,9])],['Winter','Pre-monsoon','Monsoon'],default='Post-monsoon')
@@ -26,10 +20,8 @@ def factory(name,p):
  if name=='Mean baseline':return DummyRegressor()
  if name=='Ridge':return make_pipeline(StandardScaler(),Ridge(alpha=p.get('alpha',1)))
  if name=='Random Forest':return RandomForestRegressor(n_estimators=p.get('n',80),min_samples_leaf=p.get('leaf',5),max_depth=p.get('depth',10),random_state=42,n_jobs=2)
- if name=='Gradient Boosting':return GradientBoostingRegressor(n_estimators=p.get('n',80),max_depth=p.get('depth',3),learning_rate=p.get('lr',.06),random_state=42,loss='huber')
- if name=='XGBoost':return XGBRegressor(n_estimators=p.get('n',80),max_depth=p.get('depth',3),learning_rate=p.get('lr',.06),random_state=42,n_jobs=2,subsample=.85)
- if name=='LightGBM':return LGBMRegressor(n_estimators=p.get('n',80),max_depth=p.get('depth',3),learning_rate=p.get('lr',.06),num_leaves=15,verbosity=-1,n_jobs=2,random_state=42)
  if name=='CatBoost':return CatBoostRegressor(iterations=p.get('n',80),depth=p.get('depth',3),learning_rate=p.get('lr',.06),verbose=False,thread_count=2,random_seed=42,allow_writing_files=False)
+ raise ValueError(f"Unsupported model: {name}")
 def suggest(t,name):
  if name=='Ridge':return {'alpha':t.suggest_float('alpha',.01,100,log=True)}
  p={'n':t.suggest_int('n',60,120,step=30),'depth':t.suggest_int('depth',4,12) if name=='Random Forest' else t.suggest_int('depth',2,5)}
@@ -38,7 +30,7 @@ def suggest(t,name):
  return p
 
 def main():
- optuna.logging.set_verbosity(optuna.logging.WARNING); d=load(); names=['Mean baseline','Ridge','Random Forest','Gradient Boosting','XGBoost','LightGBM','CatBoost']; folds=[2019,2020,2021]; results={}; params={}; models={}; oofs={}; trials=int(os.getenv('GANGA_TRIALS','3'))
+ optuna.logging.set_verbosity(optuna.logging.WARNING); d=load(); names=['Mean baseline','Ridge','Random Forest','CatBoost']; folds=[2019,2020,2021]; results={}; params={}; trials=int(os.getenv('GANGA_TRIALS','3'))
  for name in names:
   def objective(t):
    p=suggest(t,name); vals=[]
@@ -48,15 +40,12 @@ def main():
   if name=='Mean baseline':p={}; studies=[]
   else:
    st=optuna.create_study(direction='minimize',sampler=optuna.samplers.TPESampler(seed=42));st.optimize(objective,n_trials=trials);p=st.best_params;studies=[{'params':t.params,'mean_rmse':t.value} for t in st.trials]
-  params[name]=p; fold_scores=[]; oo=[]
+  params[name]=p; fold_scores=[]
   for yy in folds:
-   tr=d.year<yy;va=d.year==yy;m=factory(name,p);m.fit(d.loc[tr,FEATURES],d.loc[tr,TARGET]);pred=m.predict(d.loc[va,FEATURES]);oo.extend(pred);fold_scores.append({'year':yy,**score(d.loc[va,TARGET],pred)})
-  oofs[name]=oo;tr=d.year<2022;va=d.year==2022;m=factory(name,p);m.fit(d.loc[tr,FEATURES],d.loc[tr,TARGET]);models[name]=m;results[name]={'rolling':fold_scores,'validation':score(d.loc[va,TARGET],m.predict(d.loc[va,FEATURES])),'params':p,'trials':studies}; print(name,results[name]['validation'],flush=True)
- stack_names=['Random Forest','XGBoost','LightGBM','CatBoost']; y_oof=np.concatenate([d.loc[d.year==yy,TARGET].to_numpy() for yy in folds]);meta=Ridge(alpha=1).fit(np.column_stack([oofs[n] for n in stack_names]),y_oof);stack=TemporalStack([models[n] for n in stack_names],meta);results['Stacking']={'validation':score(d.loc[d.year==2022,TARGET],stack.predict(d.loc[d.year==2022,FEATURES])),'rolling':[],'params':{'base_models':stack_names}};models['Stacking']=stack
+   tr=d.year<yy;va=d.year==yy;m=factory(name,p);m.fit(d.loc[tr,FEATURES],d.loc[tr,TARGET]);pred=m.predict(d.loc[va,FEATURES]);fold_scores.append({'year':yy,**score(d.loc[va,TARGET],pred)})
+  tr=d.year<2022;va=d.year==2022;m=factory(name,p);m.fit(d.loc[tr,FEATURES],d.loc[tr,TARGET]);results[name]={'rolling':fold_scores,'validation':score(d.loc[va,TARGET],m.predict(d.loc[va,FEATURES])),'params':p,'trials':studies}; print(name,results[name]['validation'],flush=True)
  best=min(results,key=lambda n:results[n]['validation']['rmse']); fit=d.year<=2022;cal=d.year==2023;te=d.year>=2024
  def refit(name,cols):
-  if name=='Stacking':
-   base=[factory(n,params[n]).fit(d.loc[fit,cols],d.loc[fit,TARGET]) for n in stack_names]; return TemporalStack(base,meta)
   return factory(name,params[name]).fit(d.loc[fit,cols],d.loc[fit,TARGET])
  m=refit(best,FEATURES); pred=m.predict(d.loc[te,FEATURES]); cp=m.predict(d.loc[cal,FEATURES]); residual=np.abs(d.loc[cal,TARGET].to_numpy()-cp); level=.9; q=float(np.sort(residual)[min(len(residual)-1,int(np.ceil((len(residual)+1)*level))-1)]); results[best]['test']=score(d.loc[te,TARGET],pred)
  # water quality ablation selected on 2022, not test
