@@ -13,6 +13,10 @@ export const endpoints = {
   evaluation: () => '/evaluation',
   sources: () => '/sources',
   literature: () => '/literature',
+  featureContract: () => '/feature-contract',
+  heatmaps: (siteId) => `/heatmaps${siteId ? `?site_id=${encodeURIComponent(siteId)}` : ''}`,
+  ale: (feature) => `/ale/${encodeURIComponent(feature)}`,
+  downloadKind: (kind) => `/download/${encodeURIComponent(kind)}`,
   report: () => '/report',
   download: () => '/download',
 }
@@ -48,4 +52,30 @@ export async function getApiStatus() {
   } catch (error) {
     return { online: false, error: error.message }
   }
+}
+
+export async function downloadReportPdf(payload) {
+  const response = await fetch(`${API_BASE}${endpoints.report()}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  if (!response.ok) {
+    const body = await response.text().catch(() => '')
+    let message = body
+    try {
+      const parsed = JSON.parse(body)
+      message = typeof parsed.detail === 'string' ? parsed.detail : body
+    } catch {
+      // Keep plain text backend error bodies readable.
+    }
+    throw new Error(message || `Report request failed (${response.status})`)
+  }
+
+  return response.blob()
+}
+
+export function getDownloadUrl(kind) {
+  return `${API_BASE}${kind ? endpoints.downloadKind(kind) : endpoints.download()}`
 }
